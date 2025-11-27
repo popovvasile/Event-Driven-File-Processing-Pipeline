@@ -22,7 +22,7 @@ export class FileMetadata {
   @Column({ name: 'file_path' })
   filePath: string;
 
-  @Column({ name: 'mime_type', nullable: true })
+  @Column({ name: 'mime_type', type: 'varchar', length: 255, nullable: true })
   mimeType: string | null;
 
   @Column({ type: 'bigint' })
@@ -31,7 +31,7 @@ export class FileMetadata {
   @Column({ type: 'int', default: FileStatus.UPLOADED })
   status: FileStatus;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', length: 255, nullable: true })
   checksum: string | null;
 
   @Column({ name: 'processing_result', type: 'text', nullable: true })
@@ -43,4 +43,3 @@ export class FileMetadata {
   @UpdateDateColumn({ name: 'updated_at' })
   updatedAt: Date;
 }
-
