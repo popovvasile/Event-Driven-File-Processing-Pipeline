@@ -1,13 +1,46 @@
 {
-  "name": "untitled",
+  "name": "file-processing-pipeline",
   "version": "1.0.0",
-  "description": "",
+  "description": "Event-driven file processing pipeline with NestJS, Azure Service Bus, and PostgreSQL",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky",
+    "lint": "eslint 'file-uploader/src/**/*.ts' 'file-worker/src/**/*.ts' --fix",
+    "format": "prettier --write 'file-uploader/src/**/*.ts' 'file-worker/src/**/*.ts'",
+    "lint:check": "eslint 'file-uploader/src/**/*.ts' 'file-worker/src/**/*.ts'",
+    "format:check": "prettier --check 'file-uploader/src/**/*.ts' 'file-worker/src/**/*.ts'"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "nestjs",
+    "typescript",
+    "azure-service-bus",
+    "file-processing",
+    "event-driven"
+  ],
+  "author": "thufir",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "lint-staged": {
+    "file-uploader/src/**/*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "file-worker/src/**/*.ts": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@typescript-eslint/eslint-plugin": "^8.48.0",
+    "@typescript-eslint/parser": "^8.48.0",
+    "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.7.1",
+    "typescript-eslint": "^8.48.0"
+  }
 }
